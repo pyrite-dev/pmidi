@@ -16,12 +16,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
 	set(MIDI_SYMS "'_MidiStream_New', '_MidiStream_Parse', '_MidiStream_Advance', '_MidiStream_Reset', '_MidiStream_Destroy'")
 	set(WAVESYNTH_SYMS "'_WaveSynth_New', '_WaveSynth_Load', '_WaveSynth_Unload', '_WaveSynth_Note', '_WaveSynth_NoteOffAll', '_WaveSynth_SetBank', '_WaveSynth_SetBankMSB', '_WaveSynth_SetBankLSB', '_WaveSynth_SetProgram', '_WaveSynth_SetDrum', '_WaveSynth_ChangePitchWheel', '_WaveSynth_SetVolume', '_WaveSynth_SetVolumeMSB', '_WaveSynth_SetVolumeLSB', '_WaveSynth_RenderShort', '_WaveSynth_RenderFloat', '_WaveSynth_Reset', '_WaveSynth_Destroy'")
 	set(EASYMIDI_SYMS "'_EasyMidi_New', '_EasyMidi_New2', '_EasyMidi_GetSynth', '_EasyMidi_SetCallback', '_EasyMidi_MidiCallback', '_EasyMidi_MidiHandler', '_EasyMidi_Load', '_EasyMidi_Load2', '_EasyMidi_IsFinished', '_EasyMidi_RenderShort', '_EasyMidi_RenderFloat', '_EasyMidi_Reset', '_EasyMidi_Destroy'")
+	set(WASM_SYMS "'_WASMInterface_Parse'")
 	add_executable(turbosynthwasm turbosynthwasm.c)
 	target_link_options(turbosynthwasm PRIVATE
 		"-sWASM=1"
 		"-sSINGLE_FILE=1"
 		"-sSINGLE_FILE_BINARY_ENCODE=0"
-		"-sEXPORTED_FUNCTIONS=[\"_free\", \"_malloc\", ${FS_SYMS}, ${MIDI_SYMS}, ${WAVESYNTH_SYMS}, ${EASYMIDI_SYMS}]"
+		"-sEXPORTED_FUNCTIONS=[\"_free\", \"_malloc\", ${FS_SYMS}, ${MIDI_SYMS}, ${WAVESYNTH_SYMS}, ${EASYMIDI_SYMS}, ${WASM_SYMS}]"
 		"-sEXPORTED_RUNTIME_METHODS=[\"cwrap\", \"ccall\", \"HEAPU8\", \"HEAPU32\", \"HEAPF32\", \"addFunction\", \"FS\"]"
 		"-sMODULARIZE=1"
 		"-sALLOW_TABLE_GROWTH=1"
